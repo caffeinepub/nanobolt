@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+    --background: 0 0 0;
+    --foreground: 1 0 0;
+    --card: 0.1 0 0;
+    --card-foreground: 1 0 0;
+    --popover: 0.1 0 0;
+    --popover-foreground: 1 0 0;
+    --primary: 0.55 0.25 250;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.2 0 0;
+    --secondary-foreground: 1 0 0;
+    --muted: 0.25 0 0;
+    --muted-foreground: 0.6 0 0;
+    --accent: 0.55 0.25 250;
+    --accent-foreground: 1 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 1 0 0;
+    --border: 0.3 0 0;
+    --input: 0.25 0 0;
+    --ring: 0.55 0.25 250;
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+  }
+
+  .dark {
+    --background: 0 0 0;
+    --foreground: 1 0 0;
+    --card: 0.1 0 0;
+    --card-foreground: 1 0 0;
+    --popover: 0.15 0 0;
+    --popover-foreground: 1 0 0;
+    --primary: 0.55 0.25 250;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.2 0 0;
+    --secondary-foreground: 1 0 0;
+    --muted: 0.25 0 0;
+    --muted-foreground: 0.6 0 0;
+    --accent: 0.55 0.25 250;
+    --accent-foreground: 1 0 0;
+    --destructive: 0.704 0.191 22.216;
+    --destructive-foreground: 1 0 0;
+    --border: 0.3 0 0;
+    --input: 0.25 0 0;
+    --ring: 0.55 0.25 250;
+    --chart-1: 0.488 0.243 264.376;
+    --chart-2: 0.696 0.17 162.48;
+    --chart-3: 0.769 0.188 70.08;
+    --chart-4: 0.627 0.265 303.9;
+    --chart-5: 0.645 0.246 16.439;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background-color: #000000;
+  }
+}
+
+/* Rainbow glow animation for input on hover */
+@keyframes rainbow-glow {
+  0% {
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.5), 0 0 40px rgba(255, 0, 0, 0.3);
+  }
+  16.66% {
+    box-shadow: 0 0 20px rgba(255, 165, 0, 0.5), 0 0 40px rgba(255, 165, 0, 0.3);
+  }
+  33.33% {
+    box-shadow: 0 0 20px rgba(255, 255, 0, 0.5), 0 0 40px rgba(255, 255, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.5), 0 0 40px rgba(0, 255, 0, 0.3);
+  }
+  66.66% {
+    box-shadow: 0 0 20px rgba(0, 0, 255, 0.5), 0 0 40px rgba(0, 0, 255, 0.3);
+  }
+  83.33% {
+    box-shadow: 0 0 20px rgba(75, 0, 130, 0.5), 0 0 40px rgba(75, 0, 130, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(238, 130, 238, 0.5), 0 0 40px
+      rgba(238, 130, 238, 0.3);
+  }
+}
+
+.rainbow-glow-input:hover {
+  animation: rainbow-glow 3s linear infinite;
+}
+
+/* Rainbow glow animation for image box during generation */
+@keyframes rainbow-glow-continuous {
+  0% {
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.6), 0 0 60px rgba(255, 0, 0, 0.4),
+      inset 0 0 30px rgba(255, 0, 0, 0.2);
+  }
+  16.66% {
+    box-shadow: 0 0 30px rgba(255, 165, 0, 0.6), 0 0 60px rgba(255, 165, 0, 0.4),
+      inset 0 0 30px rgba(255, 165, 0, 0.2);
+  }
+  33.33% {
+    box-shadow: 0 0 30px rgba(255, 255, 0, 0.6), 0 0 60px rgba(255, 255, 0, 0.4),
+      inset 0 0 30px rgba(255, 255, 0, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.6), 0 0 60px rgba(0, 255, 0, 0.4),
+      inset 0 0 30px rgba(0, 255, 0, 0.2);
+  }
+  66.66% {
+    box-shadow: 0 0 30px rgba(0, 0, 255, 0.6), 0 0 60px rgba(0, 0, 255, 0.4),
+      inset 0 0 30px rgba(0, 0, 255, 0.2);
+  }
+  83.33% {
+    box-shadow: 0 0 30px rgba(75, 0, 130, 0.6), 0 0 60px rgba(75, 0, 130, 0.4),
+      inset 0 0 30px rgba(75, 0, 130, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 30px rgba(238, 130, 238, 0.6), 0 0 60px
+      rgba(238, 130, 238, 0.4), inset 0 0 30px rgba(238, 130, 238, 0.2);
+  }
+}
+
+.rainbow-glow-box {
+  animation: rainbow-glow-continuous 3s linear infinite;
+}
+
+/* Blue glow for lightning icons */
+@keyframes blue-glow-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.8))
+      drop-shadow(0 0 16px rgba(59, 130, 246, 0.6));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(59, 130, 246, 1))
+      drop-shadow(0 0 24px rgba(59, 130, 246, 0.8));
+  }
+}
+
+.lightning-glow-blue {
+  animation: blue-glow-pulse 2s ease-in-out infinite;
+}
