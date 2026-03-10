@@ -44,10 +44,9 @@ function NanoBoltApp() {
     <div className="min-h-screen bg-black text-white flex flex-col">
       {/* Header */}
       <header className="w-full py-6 px-8 flex items-center gap-3">
-        <img
-          src="/assets/generated/lightning-header.dim_64x64.png"
-          alt="Lightning"
-          className="w-12 h-12 lightning-glow-blue"
+        <Zap
+          className="w-10 h-10 text-blue-400"
+          style={{ filter: "drop-shadow(0 0 8px #60a5fa)" }}
         />
         <h1 className="text-3xl font-bold">
           NanoBolt
@@ -61,11 +60,13 @@ function NanoBoltApp() {
         {/* Input Section */}
         <div className="mb-8">
           <Input
+            data-ocid="prompt.input"
             type="text"
             placeholder="What image do you want to create today?"
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             onKeyPress={handleKeyPress}
+            readOnly={false}
             className="w-full text-lg py-6 px-6 bg-zinc-900 border-2 border-zinc-700 text-white placeholder:text-zinc-500 rainbow-glow-input transition-all duration-300"
           />
         </div>
@@ -96,6 +97,7 @@ function NanoBoltApp() {
         {/* Generate Button */}
         <div className="mb-8 flex justify-center">
           <Button
+            data-ocid="generate.primary_button"
             onClick={handleGenerate}
             disabled={!prompt.trim() || isPending}
             className="px-8 py-6 text-lg bg-blue-600 hover:bg-blue-700 disabled:bg-zinc-800 disabled:text-zinc-600 rounded-lg shadow-lg shadow-blue-500/30 transition-all duration-300"
@@ -114,10 +116,9 @@ function NanoBoltApp() {
         >
           {isPending ? (
             <div className="flex flex-col items-center gap-4">
-              <img
-                src="/assets/generated/lightning-loader.dim_128x128.png"
-                alt="Generating"
-                className="w-32 h-32 lightning-glow-blue animate-pulse"
+              <Zap
+                className="w-24 h-24 text-blue-400 animate-pulse"
+                style={{ filter: "drop-shadow(0 0 16px #60a5fa)" }}
               />
               <p className="text-zinc-400 text-lg">
                 Creating your masterpiece...
