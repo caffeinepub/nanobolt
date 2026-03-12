@@ -1,11 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Zap } from "lucide-react";
+import { AlertCircle, Zap } from "lucide-react";
 import { useState } from "react";
 import { useGenerateImage } from "./hooks/useQueries";
-
-const queryClient = new QueryClient();
 
 const STYLES = [
   "anime",
@@ -19,9 +16,10 @@ const STYLES = [
   "light",
 ] as const;
 
-function NanoBoltApp() {
+export default function App() {
   const [prompt, setPrompt] = useState("");
   const [selectedStyle, setSelectedStyle] = useState<string>("anime");
+  const [imgError, setImgError] = useState(false);
   const {
     mutate: generateImage,
     isPending,
@@ -30,11 +28,12 @@ function NanoBoltApp() {
 
   const handleGenerate = () => {
     if (prompt.trim()) {
+      setImgError(false);
       generateImage({ prompt: prompt.trim(), style: selectedStyle });
     }
   };
 
-  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter" && prompt.trim()) {
       handleGenerate();
     }
@@ -44,10 +43,7 @@ function NanoBoltApp() {
     <div className="min-h-screen bg-black text-white flex flex-col">
       {/* Header */}
       <header className="w-full py-6 px-8 flex items-center gap-3">
-        <Zap
-          className="w-10 h-10 text-blue-400"
-          style={{ filter: "drop-shadow(0 0 8px #60a5fa)" }}
-        />
+        <Zap className="w-10 h-10 text-blue-400 lightning-glow-blue" />
         <h1 className="text-3xl font-bold">
           NanoBolt
           <Zap className="inline w-7 h-7 ml-1 text-blue-400" /> - Designed by
@@ -65,8 +61,7 @@ function NanoBoltApp() {
             placeholder="What image do you want to create today?"
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
-            onKeyPress={handleKeyPress}
-            readOnly={false}
+            onKeyDown={handleKeyDown}
             className="w-full text-lg py-6 px-6 bg-zinc-900 border-2 border-zinc-700 text-white placeholder:text-zinc-500 rainbow-glow-input transition-all duration-300"
           />
         </div>
@@ -115,21 +110,43 @@ function NanoBoltApp() {
           `}
         >
           {isPending ? (
-            <div className="flex flex-col items-center gap-4">
+            <div
+              data-ocid="generate.loading_state"
+              className="flex flex-col items-center gap-4"
+            >
               <Zap
                 className="w-24 h-24 text-blue-400 animate-pulse"
                 style={{ filter: "drop-shadow(0 0 16px #60a5fa)" }}
               />
               <p className="text-zinc-400 text-lg">
-                Creating your masterpiece...
+                Creating your masterpiece... (10-20 seconds)
               </p>
             </div>
-          ) : generatedImage ? (
+          ) : generatedImage && !imgError ? (
             <img
               src={generatedImage.url}
               alt={generatedImage.prompt}
               className="w-full h-full object-contain"
+              onError={() => setImgError(true)}
+              crossOrigin="anonymous"
             />
+          ) : imgError ? (
+            <div
+              data-ocid="generate.error_state"
+              className="flex flex-col items-center gap-4 text-center px-8"
+            >
+              <AlertCircle className="w-16 h-16 text-red-400" />
+              <p className="text-zinc-300 text-lg">Could not load image</p>
+              <p className="text-zinc-500 text-sm">
+                Pollinations.ai may be temporarily busy. Try again!
+              </p>
+              <Button
+                onClick={handleGenerate}
+                className="mt-2 bg-blue-600 hover:bg-blue-700"
+              >
+                Retry
+              </Button>
+            </div>
           ) : (
             <div className="text-center text-zinc-500 px-8">
               <Zap className="w-24 h-24 mx-auto mb-4 text-zinc-700" />
@@ -162,13 +179,5 @@ function NanoBoltApp() {
         </p>
       </footer>
     </div>
-  );
-}
-
-export default function App() {
-  return (
-    <QueryClientProvider client={queryClient}>
-      <NanoBoltApp />
-    </QueryClientProvider>
   );
 }

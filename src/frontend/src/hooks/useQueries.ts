@@ -1,12 +1,16 @@
 import { useCallback, useState } from "react";
-import type { FlavoredImage } from "../backend";
+
+export interface FlavoredImage {
+  prompt: string;
+  style: string;
+  url: string;
+}
 
 interface GenerateImageParams {
   prompt: string;
   style: string;
 }
 
-// Style modifiers to append to prompt for better results
 const STYLE_MODIFIERS: Record<string, string> = {
   anime: "anime style, vibrant colors, detailed anime illustration",
   "3D": "3D render, highly detailed, cinematic lighting, 3D CGI",
@@ -25,19 +29,9 @@ async function generateImageWithAI(
 ): Promise<FlavoredImage> {
   const styleModifier = STYLE_MODIFIERS[style] || style;
   const fullPrompt = `${prompt}, ${styleModifier}, high quality, detailed`;
-
-  const seed = Date.now();
+  const seed = Math.floor(Math.random() * 1000000);
   const encodedPrompt = encodeURIComponent(fullPrompt);
-  const imageUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=768&height=768&seed=${seed}&nologo=true`;
-
-  // Pre-load image to verify it loads before returning
-  await new Promise<void>((resolve) => {
-    const img = new Image();
-    img.onload = () => resolve();
-    img.onerror = () => resolve(); // still resolve so we show whatever loaded
-    img.src = imageUrl;
-    setTimeout(() => resolve(), 30000);
-  });
+  const imageUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=768&height=768&seed=${seed}&nologo=true&enhance=true`;
 
   return {
     prompt: fullPrompt,
@@ -54,6 +48,7 @@ export function useGenerateImage() {
   const mutate = useCallback(async ({ prompt, style }: GenerateImageParams) => {
     setIsPending(true);
     setError(null);
+    setData(null);
     try {
       const result = await generateImageWithAI(prompt, style);
       setData(result);
